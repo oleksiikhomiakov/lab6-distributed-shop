@@ -46,12 +46,18 @@ resource "random_id" "suffix" {
   byte_length = 4
 }
 
-resource "aws_s3_bucket" "receipts" {
-  bucket        = "lab6-shop-${random_id.suffix.hex}"
-  force_destroy = true
+resource "terraform_data" "receipts" {
+  input = "lab6-shop-${random_id.suffix.hex}"
 
-  tags = {
-    Name = "lab6-shop-bucket"
+  provisioner "local-exec" {
+    interpreter = ["PowerShell", "-Command"]
+    command     = "aws s3api head-bucket --bucket ${self.input} 2>$null; if ($LASTEXITCODE -ne 0) { aws s3 mb s3://${self.input} --region us-east-1 }"
+  }
+
+  provisioner "local-exec" {
+    when        = destroy
+    interpreter = ["PowerShell", "-Command"]
+    command     = "aws s3 rb s3://${self.input} --force; exit 0"
   }
 }
 
@@ -307,7 +313,7 @@ resource "aws_instance" "shop" {
     DB_NAME=shop
     WAREHOUSE_URL=http://${aws_instance.warehouse.private_ip}:8081
     BANK_URL=http://${aws_instance.bank.private_ip}:8082
-    S3_BUCKET=${aws_s3_bucket.receipts.bucket}
+    S3_BUCKET=${terraform_data.receipts.output}
     AWS_REGION=${var.aws_region}
     ENV
 

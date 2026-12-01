@@ -27,5 +27,5 @@ output "rds_endpoint" {
 }
 
 output "s3_bucket" {
-  value = aws_s3_bucket.receipts.bucket
+  value = terraform_data.receipts.output
 }

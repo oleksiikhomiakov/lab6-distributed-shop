@@ -1,5 +1,5 @@
-repo_url    = "https://github.com/KhomiakovOleksii/lab6-distributed-shop.git"
+repo_url    = "https://github.com/oleksiikhomiakov/lab6-distributed-shop.git"
 my_ip       = "1.2.3.4/32"
 key_name    = "vockey"
 db_username = "admin"
-db_password = "https://github.com/oleksiikhomiakov/lab6-distributed-shop.git"
+db_password = "your_rds_password"

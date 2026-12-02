@@ -22,6 +22,7 @@ def get_db(with_db=True):
         "cursorclass": DictCursor,
         "autocommit": False,
         "connect_timeout": 5,
+        "init_command": "SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED",
     }
     if with_db:
         params["database"] = DB_NAME
@@ -183,7 +184,7 @@ def tx_prepare(tx_id):
     conn = get_db()
     try:
         with conn.cursor() as cur:
-            cur.execute("SELECT state FROM warehouse_tx WHERE tx_id = %s FOR UPDATE", (tx_id,))
+            cur.execute("SELECT state FROM warehouse_tx WHERE tx_id = %s", (tx_id,))
             old = cur.fetchone()
             if old:
                 conn.commit()

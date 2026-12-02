@@ -38,6 +38,7 @@ def get_db(with_db=True):
         "cursorclass": DictCursor,
         "autocommit": False,
         "connect_timeout": 5,
+        "init_command": "SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED",
     }
     if with_db:
         params["database"] = DB_NAME

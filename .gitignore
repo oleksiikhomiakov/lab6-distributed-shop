@@ -10,3 +10,6 @@ terraform/.terraform.lock.hcl
 __pycache__/
 *.pyc
 venv/
+*.ipynb
+.ipynb_checkpoints/
+.vscode/
